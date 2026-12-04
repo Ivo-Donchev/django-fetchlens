@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "django-fetchlens"
+dynamic = ["version"]
+description = "Spot N+1 queries and over-fetched model fields in your Django views."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ivo Donchev" }]
+requires-python = ">=3.10"
+dependencies = ["Django>=4.2"]
+keywords = ["django", "orm", "performance", "n+1", "profiling", "queries"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.1",
+    "Framework :: Django :: 5.2",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Debuggers",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-django>=4.8"]
+
+# TODO: point these to the real repository before publishing
+# [project.urls]
+# Homepage = "https://github.com/<owner>/django-fetchlens"
+# Issues = "https://github.com/<owner>/django-fetchlens/issues"
+
+[tool.hatch.version]
+path = "src/fetchlens/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fetchlens"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Bare attribute access is how tests simulate reading a field
+"tests/*" = ["B018"]

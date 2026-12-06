@@ -26,6 +26,15 @@ Total count of objects: 100
 ================================================================================
 ```
 
+## Motivation
+
+When optimizing Django performance, three common bottlenecks show up repeatedly:
+
+- **The N+1 problem:** Usually solved with `select_related()` or `prefetch_related()`. For spotting it, [django-debug-toolbar](https://github.com/django-commons/django-debug-toolbar) is already the gold standard.
+- **Large result sets:** Usually obvious when you have thousands or millions of rows, and addressed with `values()`, `values_list()`, or `iterator()`.
+- **Over-fetching model fields:** Loading columns you never read wastes memory and bandwidth, and it is usually quick to fix with `.only()` or `.defer()`. The catch is that unused fields are hard to spot by eye - especially in serializers and template loops.
+
+**TL;DR:** `django-fetchlens` focuses on finding unused model fields and wasted memory in real code paths without forcing you to guess which attributes were actually accessed.
 ## Installation
 
 ```bash
